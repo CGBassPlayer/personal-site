@@ -1,4 +1,4 @@
-# ryangood.win
+# ryanjgoodwin.com
 
 Personal site built with [Hugo](https://gohugo.io/) and the custom `two-halves` theme in `themes/two-halves/`. Everything runs in Docker; nothing else needs installing.
 
