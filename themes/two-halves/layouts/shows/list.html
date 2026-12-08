@@ -1,0 +1,42 @@
+{{ define "main" }}
+<main class="night">
+  <div class="container shows">
+    <header class="shows__header">
+      <span class="eyebrow shows__eyebrow">By night</span>
+      <h1 class="shows__title">{{ .Title }}</h1>
+      {{ with .Description }}<p class="shows__intro">{{ . }}</p>{{ end }}
+      {{- if .Pages }}
+      <div class="show-filters mono" role="group" aria-label="Filter by role" hidden>
+        <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All</button>
+        {{- $used := slice }}
+        {{- range .Pages }}{{ range .Params.roles }}{{ $used = $used | append . }}{{ end }}{{ end }}
+        {{- range $key, $_ := hugo.Data.roles }}
+        {{- if in $used $key }}
+        <button type="button" class="filter-chip" data-filter="{{ $key }}" aria-pressed="false">{{ partial "role-label.html" $key }}</button>
+        {{- end }}
+        {{- end }}
+      </div>
+      {{- end }}
+    </header>
+    {{- range .Pages.GroupByDate "2006" }}
+    <section class="show-year" aria-labelledby="y{{ .Key }}">
+      <h2 id="y{{ .Key }}" class="show-year__heading mono">{{ .Key }}</h2>
+      <div class="show-grid">
+        {{- range .Pages }}
+        {{ partial "show-card.html" . }}
+        {{- end }}
+      </div>
+    </section>
+    {{- else }}
+    <p class="shows__empty">Shows coming soon.</p>
+    {{- end }}
+  </div>
+</main>
+{{ end }}
+
+{{ define "scripts" }}
+{{- if .Pages }}
+{{- $js := resources.Get "js/shows-filter.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end }}
+{{ end }}

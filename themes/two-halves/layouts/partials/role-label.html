@@ -1,0 +1,3 @@
+{{- $role := string (default "" .) }}
+{{- $label := (index hugo.Data.roles $role).name | default $role }}
+{{- return $label -}}

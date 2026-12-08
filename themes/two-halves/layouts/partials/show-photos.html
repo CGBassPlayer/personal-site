@@ -1,0 +1,6 @@
+{{- $poster := .Resources.GetMatch "poster.*" }}
+{{- $photos := slice }}
+{{- range .Resources.ByType "image" }}
+  {{- if not (and $poster (eq .RelPermalink $poster.RelPermalink)) }}{{ $photos = $photos | append . }}{{ end }}
+{{- end }}
+{{- return $photos -}}

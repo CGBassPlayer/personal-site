@@ -1,0 +1,16 @@
+{{- $roles := slice }}{{ range .Params.roles }}{{ with . }}{{ $roles = $roles | append . }}{{ end }}{{ end }}
+{{- $photos := len (partial "show-photos.html" .) }}
+<a class="show-card" href="{{ .RelPermalink }}" data-roles="{{ delimit $roles " " }}">
+  {{ partial "poster.html" (dict "page" . "width" 560) }}
+  <time class="show-card__date mono" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02" }}</time>
+  <span class="show-card__act">{{ .Title }}</span>
+  <span class="show-card__venue">{{ .Params.venue }}</span>
+  <span class="show-card__meta">
+    {{- range $roles }}
+    <span class="role-chip mono">{{ partial "role-label.html" . }}</span>
+    {{- end }}
+    {{- with $photos }}
+    <span class="show-card__photos mono">{{ . }} {{ cond (eq . 1) "photo" "photos" }}</span>
+    {{- end }}
+  </span>
+</a>

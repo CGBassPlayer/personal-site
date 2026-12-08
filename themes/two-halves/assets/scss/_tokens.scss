@@ -1,0 +1,45 @@
+:root,
+[data-theme="dark"] {
+  --bg: #121418;
+  --text: #ECECE8;
+  --muted: #B4B8C1;
+  --label: #9A9EA8;
+  --rule: #2A2D34;
+  --day-bg: #1C1F25;
+  --day-rule: #30343C;
+  --day: #5CC8B9;
+  --night-bg: #08090B;
+  --night-rule: #24262B;
+  --night: #F2B544;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #F4F4F1;
+  --text: #16181D;
+  --muted: #3F4450;
+  --label: #5A5F6B;
+  --rule: #DEDFDA;
+  --day-bg: #FFFFFF;
+  --day-rule: #DEDFDA;
+  --day: #0B6E63;
+  --night-bg: #16181D;
+  --night-rule: #34373F;
+  --night: #F2B544;
+  color-scheme: light;
+}
+
+// The night side is dark in both themes.
+.night {
+  --bg: var(--night-bg);
+  --text: #F1F1EE;
+  --muted: #B9BCC4;
+  --label: #9A9EA8;
+  --rule: var(--night-rule);
+  background: var(--night-bg);
+  color: var(--text);
+}
+
+$font-sans: "Archivo", system-ui, sans-serif;
+$font-mono: "JetBrains Mono", ui-monospace, monospace;
+$max-width: 1200px;

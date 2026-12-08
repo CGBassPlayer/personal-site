@@ -1,0 +1,4 @@
+name = "two-halves"
+license = "MIT"
+description = "Personal site theme for Ryan Goodwin: software by day, live production by night."
+min_version = "0.168.0"

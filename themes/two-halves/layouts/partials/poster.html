@@ -1,0 +1,9 @@
+{{- $page := .page }}
+{{- $w := .width }}
+{{- $h := div (mul $w 9) 16 }}
+{{- with $page.Resources.GetMatch "poster.*" }}
+  {{- $img := .Fit (printf "%dx%d webp" $w $h) }}
+<img class="poster" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="Poster for {{ $page.Title }}" loading="lazy">
+{{- else }}
+<div class="poster poster-fallback"><span>{{ $page.Title }}</span></div>
+{{- end }}

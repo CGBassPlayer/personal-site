@@ -1,0 +1,58 @@
+@use "tokens" as *;
+
+.nav {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+
+  &__brand {
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  &__links { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+
+  &__link {
+    padding: 12px 14px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+
+    &[aria-current="page"] {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .nav__link { padding: 12px 8px; }
+  .theme-toggle { margin-left: 4px; }
+}
+
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  margin-left: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+
+  [data-theme="dark"] & .icon-moon,
+  [data-theme="light"] & .icon-sun { display: none; }
+}

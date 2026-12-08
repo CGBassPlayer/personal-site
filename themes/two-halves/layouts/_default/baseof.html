@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+{{- partial "head.html" . }}
+</head>
+<body>
+{{- partial "nav.html" . }}
+{{- block "main" . }}{{ end }}
+{{- partial "footer.html" . }}
+{{- $js := resources.Get "js/theme-toggle.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- block "scripts" . }}{{ end }}
+</body>
+</html>

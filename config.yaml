@@ -1,0 +1,26 @@
+baseURL: https://ryangood.win/
+locale: en-US
+title: Ryan Goodwin
+theme: two-halves
+disableKinds: [taxonomy, term]
+
+module:
+  hugoVersion:
+    min: "0.168.0"
+    extended: true
+
+caches:
+  getresource:
+    maxAge: 24h
+
+security:
+  funcs:
+    getenv: ['^HUGO_', '^CI$', '^GITHUB_TOKEN$']
+
+params:
+  author: Ryan Goodwin
+  description: Software engineer and live production tech.
+  github: CGBassPlayer
+  linkedin: https://www.linkedin.com/in/ryan-goodwin-2b396b161/
+  # resume hidden until the link is public
+  # resume: https://github.com/CGBassPlayer/cv/releases/latest/download/Ryan_Goodwin_RESUME.pdf

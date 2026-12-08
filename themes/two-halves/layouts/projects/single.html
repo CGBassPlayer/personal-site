@@ -1,0 +1,63 @@
+{{ define "main" }}
+{{- $repo := .Params.repo }}
+<main class="container page project">
+  <a href="{{ .Parent.RelPermalink }}" class="back-link">← All projects</a>
+
+  <section class="project__hero">
+    {{- with .Params.category }}<span class="eyebrow project__category">{{ . }}</span>{{ end }}
+    <h1 class="project__title">{{ .Title }}</h1>
+    {{- with .Params.summary }}<p class="project__summary">{{ . }}</p>{{ end }}
+    <div class="project__buttons">
+      {{- with .Params.site }}{{ if hasPrefix . "http" }}<a href="{{ . }}" class="button button--primary">Visit site</a>{{ end }}{{ end }}
+      {{- with $repo }}<a href="https://github.com/{{ . }}" class="button">Repository</a>{{ end }}
+    </div>
+    {{- if not $repo }}<p class="project__note">Source code is private.</p>{{ end }}
+  </section>
+
+  <div class="project__body">
+    <article class="project__article">
+      {{ .Content }}
+      {{- with $repo }}{{ with partial "github/prs.html" (dict "repo" . "prs" $.Params.prs) }}
+      <h2>Notable pull requests</h2>
+      <div class="pr-list">
+        {{- range . }}
+        <a href="{{ .url }}" class="pr-list__row">
+          <span class="pr-list__number">#{{ .number }}</span>
+          <span class="pr-list__title">{{ .title }}</span>
+          {{- with .merged }}<span class="pr-list__merged">merged · {{ .Format "Jan 2006" }}</span>{{ end }}
+        </a>
+        {{- end }}
+      </div>
+      <a href="https://github.com/{{ $repo }}/pulls?q=is:pr+author:{{ site.Params.github }}+is:merged" class="all-prs">All my PRs on GitHub →</a>
+      {{- end }}{{ end }}
+    </article>
+
+    <aside aria-label="Project facts" class="project__facts">
+      {{- with .Params.role }}
+      <div class="fact">
+        <h3 class="label">Role</h3>
+        <p>{{ . }}</p>
+      </div>
+      {{- end }}
+      {{- with .Params.active }}
+      <div class="fact">
+        <h3 class="label">Active</h3>
+        <p>{{ . }}</p>
+      </div>
+      {{- end }}
+      {{- with .Params.stack }}
+      <div class="fact fact--stack">
+        <h3 class="label">Stack</h3>
+        <div class="chips">{{ range . }}<span class="chip">{{ . }}</span>{{ end }}</div>
+      </div>
+      {{- end }}
+      {{- with $repo }}{{ with partial "github/merged-count.html" . }}
+      <div class="fact">
+        <h3 class="label">Merged PRs</h3>
+        <p class="fact__count">{{ . }}</p>
+      </div>
+      {{- end }}{{ end }}
+    </aside>
+  </div>
+</main>
+{{ end }}

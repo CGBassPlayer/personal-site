@@ -1,0 +1,54 @@
+{{ define "main" }}
+<main class="night">
+  <div class="container show">
+    <a href="{{ .Parent.RelPermalink }}" class="back-link">← All shows</a>
+    <section class="show__hero">
+      <div class="show__poster">{{ partial "poster.html" (dict "page" . "width" 800) }}</div>
+      <div class="show__info">
+        <time class="show__date mono" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Monday, January 2, 2006" }}</time>
+        <h1 class="show__title">{{ .Title }}</h1>
+        <dl class="show__facts">
+          <div>
+            <dt class="label">Venue</dt>
+            <dd>{{ .Params.venue }}</dd>
+          </div>
+          {{- with .Params.roles }}
+          <div>
+            <dt class="label">{{ cond (gt (len .) 1) "My roles" "My role" }}</dt>
+            <dd>{{ range $i, $r := . }}{{ with $r }}{{ if $i }}, {{ end }}{{ partial "role-label.html" . }}{{ end }}{{ end }}</dd>
+            {{- with $.Params.role_note }}
+            <dd>{{ . }}</dd>
+            {{- end }}
+          </div>
+          {{- end }}
+          {{- range $key := .Params.roles }}
+          {{- with $key }}{{ with (index hugo.Data.roles $key).responsibilities }}
+          <div>
+            <dt class="label">{{ partial "role-label.html" $key }} duties</dt>
+            <dd><ul class="show__responsibilities">{{ range . }}<li>{{ . }}</li>{{ end }}</ul></dd>
+          </div>
+          {{- end }}{{ end }}
+          {{- end }}
+        </dl>
+        {{- with .Content }}
+        <div class="show-description-wrap">
+          <h2 class="show-description__heading">Original event description</h2>
+          <div class="show-description">{{ . }}</div>
+        </div>
+        {{- end }}
+      </div>
+    </section>
+    {{- with partial "show-photos.html" . }}
+    <section class="show__photos" aria-labelledby="photos">
+      <h2 id="photos" class="show__photos-heading">Photos</h2>
+      <div class="photo-grid">
+        {{- range . }}
+        {{- $thumb := .Fill "600x450 Center webp" }}
+        <a href="{{ .RelPermalink }}"><img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="Photo from {{ $.Title }}" loading="lazy"></a>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+  </div>
+</main>
+{{ end }}

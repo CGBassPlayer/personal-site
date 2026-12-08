@@ -1,0 +1,39 @@
+{{- /* Returns a slice of dict "number" "title" "url" "merged" (time or nil). Empty on any API failure. */ -}}
+{{- $repo := .repo }}
+{{- $headers := dict "Accept" "application/vnd.github+json" }}
+{{- with os.Getenv "GITHUB_TOKEN" }}{{ $headers = merge $headers (dict "Authorization" (printf "Bearer %s" .)) }}{{ end }}
+{{- $opts := dict "headers" $headers }}
+{{- $api := "https://api.github.com" }}
+
+{{- $items := slice }}
+{{- $failed := false }}
+{{- if .prs }}
+  {{- range .prs }}
+    {{- $url := printf "%s/repos/%s/pulls/%d" $api $repo (int .) }}
+    {{- with try (resources.GetRemote $url $opts) }}
+      {{- with .Err }}{{ warnf "github/prs: %s: %s" $url . }}{{ $failed = true }}
+      {{- else with .Value }}{{ $items = $items | append (transform.Unmarshal .) }}
+      {{- else }}{{ warnf "github/prs: %s: not found" $url }}{{ $failed = true }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- else }}
+  {{- $url := printf "%s/search/issues?q=repo:%s+author:%s+is:pr+is:merged&sort=created&order=desc&per_page=3" $api $repo site.Params.github }}
+  {{- with try (resources.GetRemote $url $opts) }}
+    {{- with .Err }}{{ warnf "github/prs: %s: %s" $url . }}{{ $failed = true }}
+    {{- else with .Value }}{{ $items = (transform.Unmarshal .).items }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+{{- $prs := slice }}
+{{- if not $failed }}
+  {{- range $items }}
+    {{- $pr := dict "number" (int .number) "title" .title "url" .html_url }}
+    {{- with or .merged_at (and .pull_request .pull_request.merged_at) }}
+      {{- $pr = merge $pr (dict "merged" (time.AsTime .)) }}
+    {{- end }}
+    {{- $prs = $prs | append $pr }}
+  {{- end }}
+{{- end }}
+{{- return $prs }}

@@ -1,0 +1,23 @@
+services:
+  hugo:
+    image: ghcr.io/gohugoio/hugo:v0.168.0
+    working_dir: /project
+    volumes:
+      - .:/project
+    ports:
+      - "1313:1313"
+    environment:
+      - GITHUB_TOKEN
+      - HUGO_CACHEDIR=/project/.cache/hugo
+    command: server --bind 0.0.0.0 --port 1313 --buildDrafts
+
+  e2e:
+    image: mcr.microsoft.com/playwright/python:v1.64.0-noble
+    working_dir: /project
+    volumes:
+      - .:/project
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - PIP_ROOT_USER_ACTION=ignore
+      - PIP_DISABLE_PIP_VERSION_CHECK=1
+    command: sh -c "pip install -q -r requirements-dev.txt && pytest -q -p no:cacheprovider tests"

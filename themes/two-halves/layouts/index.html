@@ -1,0 +1,55 @@
+{{ define "main" }}
+{{- $p := .Params }}
+<main class="home">
+  <section class="container home__hero">
+    <h1 class="home__name"><span>Ryan</span> <span>Goodwin</span></h1>
+    <p class="home__intro">{{ $p.intro }}</p>
+  </section>
+
+  <div class="halves">
+    <section class="half half--day" aria-labelledby="day-heading">
+      <span class="eyebrow half__eyebrow">{{ $p.day.label }}</span>
+      <h2 id="day-heading" class="half__heading">{{ $p.day.heading }}</h2>
+      <p class="half__text">{{ $p.day.text }}</p>
+      <div class="half__list">
+        <h3 class="label">Projects</h3>
+        {{- $projects := (where site.RegularPages "Section" "projects").ByWeight }}
+        {{- range first 6 (append (where $projects "Params.repo" "==" nil) (where $projects "Params.repo" "!=" nil)) }}
+        <a class="half__row" href="{{ .RelPermalink }}">
+          <span class="half__row-title">{{ .Title }}</span>
+          <span class="half__arrow" aria-hidden="true">→</span>
+        </a>
+        {{- end }}
+        <a class="half__more" href="/projects/">All projects</a>
+      </div>
+    </section>
+
+    <section class="half half--night night" aria-labelledby="night-heading">
+      <span class="eyebrow half__eyebrow">{{ $p.night.label }}</span>
+      <h2 id="night-heading" class="half__heading">{{ $p.night.heading }}</h2>
+      <p class="half__text">{{ $p.night.text }}</p>
+      <div class="half__list">
+        <h3 class="label">Recent shows</h3>
+        {{- range first 2 (where site.RegularPages "Section" "shows").ByDate.Reverse }}
+        <div class="half__row recent-show">
+          <a class="half__row-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <span class="half__row-meta">{{ .Params.venue }} · {{ .Date.Format "Jan 2, 2006" }}</span>
+        </div>
+        {{- else }}
+        <p class="half__empty">Shows coming soon.</p>
+        {{- end }}
+        <a class="half__more" href="/shows/">All shows</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="container toolkit" aria-labelledby="toolkit-heading">
+    <h2 id="toolkit-heading" class="label toolkit__heading">Toolkit</h2>
+    <div class="toolkit__grid">
+      {{- range $p.toolkit }}
+      <p class="toolkit__item"><strong>{{ .name }}</strong><br>{{ .items }}</p>
+      {{- end }}
+    </div>
+  </section>
+</main>
+{{ end }}

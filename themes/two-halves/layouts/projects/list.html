@@ -1,0 +1,22 @@
+{{ define "main" }}
+<main class="container page projects">
+  <span class="eyebrow project__category">By day</span>
+  <h1 class="project__title">{{ .Title }}</h1>
+  {{ .Content }}
+  <ul class="project-list">
+    {{- range .Pages }}
+    <li>
+      <a href="{{ .RelPermalink }}" class="project-list__item">
+        <span class="project-list__text">
+          <span class="project-list__title">{{ .Title }}</span>
+          {{- with .Params.summary }}<span class="project-list__summary">{{ . }}</span>{{ end }}
+          {{- with .Params.category }}<span class="project-list__category">{{ . }}</span>{{ end }}
+          {{- if not .Params.repo }}<span class="chip project-list__private">Private repo</span>{{ end }}
+        </span>
+        <span class="project-list__arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</main>
+{{ end }}
